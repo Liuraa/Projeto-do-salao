@@ -1,0 +1,283 @@
+#Código-Projeto-do-salao 
+import React, { useState } from 'react'
+
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  ImageBackground,
+  ScrollView,
+  Image,
+} from 'react-native'
+
+export default function App() {
+
+  // controla qual tela aparece
+  const [tela, setTela] = useState('login')
+
+  // estados email e senha
+  const [email, setEmail] = useState('')
+  const [senha, setSenha] = useState('')
+
+  // função entrar
+  function entrar() {
+
+    // verifica se os campos foram preenchidos
+    if (email !== '' && senha !== '') {
+
+      // muda para tela bem-vinda
+      setTela('welcome')
+
+    } else {
+      alert('Preencha email e senha')
+    }
+  }
+
+  // =========================
+  // TELA BEM-VINDA
+  // =========================
+  if (tela === 'welcome') {
+
+    return (
+
+      <ScrollView style={styles.welcomeContainer}>
+
+        {/* imagem topo */}
+        <Image
+          source={{
+            uri: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9'
+          }}
+          style={styles.banner}
+        />
+
+        {/* título */}
+        <Text style={styles.textoWelcome}>
+          Bem-vinda 💖
+        </Text>
+
+        {/* subtítulo */}
+        <Text style={styles.subtitulo}>
+          Sua beleza merece cuidado especial ✨
+        </Text>
+
+        {/* card 1 */}
+        <View style={styles.card}>
+
+          <Text style={styles.cardTitulo}>
+            💅 Serviços
+          </Text>
+
+          <Text style={styles.cardTexto}>
+            • Unhas
+          </Text>
+
+          <Text style={styles.cardTexto}>
+            • Cabelos
+          </Text>
+
+          <Text style={styles.cardTexto}>
+            • Maquiagem
+          </Text>
+
+          <Text style={styles.cardTexto}>
+            • Sobrancelha
+          </Text>
+
+        </View>
+
+        {/* card 2 */}
+        <View style={styles.card}>
+
+          <Text style={styles.cardTitulo}>
+            📅 Próximos horários
+          </Text>
+
+          <Text style={styles.cardTexto}>
+          Número: (21)9999-9999
+          </Text>
+
+        </View>
+
+        {/* botão */}
+        <TouchableOpacity style={styles.botaoAgenda}>
+
+          <Text style={styles.textoBotao}>
+            Agendar horário
+          </Text>
+
+        </TouchableOpacity>
+
+      </ScrollView>
+    )
+  }
+
+  // =========================
+  // tela de login
+  // =========================
+  return (
+
+    <ImageBackground
+      source={{
+        uri: 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f'
+      }}
+      style={styles.background}
+      blurRadius={2}
+    >
+
+      {/* camada escura */}
+      <View style={styles.overlay}>
+
+        {/* título */}
+        <Text style={styles.titulo}>
+          Art Beauty Salon
+        </Text>
+
+        {/* email */}
+        <TextInput
+          placeholder="Email"
+          placeholderTextColor="#ddd"
+          style={styles.input}
+          value={email}
+          onChangeText={setEmail}
+        />
+
+        {/* senha */}
+        <TextInput
+          placeholder="Senha"
+          placeholderTextColor="#ddd"
+          secureTextEntry
+          style={styles.input}
+          value={senha}
+          onChangeText={setSenha}
+        />
+
+        {/* botão */}
+        <TouchableOpacity
+          style={styles.botao}
+          onPress={entrar}
+        >
+          <Text style={styles.textoBotao}>
+            Entrar
+          </Text>
+        </TouchableOpacity>
+
+      </View>
+
+    </ImageBackground>
+  )
+}
+
+const styles = StyleSheet.create({
+
+  // =========================
+  // login
+  // =========================
+
+  background: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+
+  overlay: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: 20,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+  },
+
+  titulo: {
+    fontSize: 36,
+    fontWeight: 'bold',
+    marginBottom: 40,
+    textAlign: 'center',
+    color: '#fff',
+  },
+
+  input: {
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    borderWidth: 1,
+    borderColor: '#fff',
+    borderRadius: 12,
+    padding: 15,
+    marginBottom: 15,
+    color: '#fff',
+  },
+
+  botao: {
+    backgroundColor: '#ff69b4',
+    padding: 15,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 10,
+  },
+
+  textoBotao: {
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+
+  // =========================
+  // bem-vinda
+  // =========================
+
+  welcomeContainer: {
+    flex: 1,
+    backgroundColor: '#fff0f5',
+  },
+
+  banner: {
+    width: '100%',
+    height: 250,
+  },
+
+  textoWelcome: {
+    fontSize: 42,
+    fontWeight: 'bold',
+    color: '#ff69b4',
+    textAlign: 'center',
+    marginTop: 25,
+  },
+
+  subtitulo: {
+    textAlign: 'center',
+    fontSize: 18,
+    color: '#555',
+    marginTop: 10,
+    marginBottom: 25,
+  },
+
+  card: {
+    backgroundColor: '#fff',
+    marginHorizontal: 20,
+    marginBottom: 20,
+    padding: 20,
+    borderRadius: 18,
+    elevation: 5,
+  },
+
+  cardTitulo: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#ff69b4',
+    marginBottom: 12,
+  },
+
+  cardTexto: {
+    fontSize: 16,
+    marginBottom: 8,
+    color: '#444',
+  },
+
+  botaoAgenda: {
+    backgroundColor: '#ff69b4',
+    margin: 20,
+    padding: 18,
+    borderRadius: 15,
+    alignItems: 'center',
+    marginBottom: 40,
+  },
+
+})
